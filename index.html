@@ -1,0 +1,1648 @@
+<style>
+#tabWrapper {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  transition: top 0.4s ease-in-out;
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  min-width:100%;
+  background: yellow;
+  margin-top:-4px;
+  overflow:hidden;
+  padding: 15px 0px;
+  border-radius:0px 5px 5px 0px;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 0 1px #fff inset;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+.tabs button {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 0 1px #fff inset;
+  font-weight: bold;
+  padding: 5px 14px;
+  font-family:kadwa;
+  background: #f0f0f0;
+  border: none;
+  border-radius: 5px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.tabs button:hover {
+  background: #dcdcdc;
+}
+
+#toggleTabs {
+  padding: 10px;
+  cursor: pointer;
+  width: 12px;
+  height: 100%;
+  background: red;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 0 1px #fff inset;
+  border-radius: 10px 0px 0px 10px;
+  right:-5px;
+  height:30px;
+  display: flex;
+  position:fixed;
+  z-index:100000;
+  top:450px;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color:#fff;
+  transition: background 0.3s, transform 0.4s ease;
+  user-select: none;
+}
+
+#toggleIcon {
+  font-size: 20px;
+  display: inline-block;
+  margin-left:5px;
+  transition: transform 0.4s ease;
+}
+
+/* जब tabs छुप जाएँ */
+.tab-hidden .tabs {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#tabs button.active {
+  color: white;
+  background-color: #007bff;
+}
+
+/* toggleIcon का flip effect */
+.tab-hidden #toggleIcon {
+  transform: rotate(180deg) translateX(5px);
+}
+</style>
+
+<div id="tabWrapper">
+  <div id="tabs" class="tabs">
+    <button onclick="selectFeed(0)">देश/विदेश करेंट अफेयर्स</button>
+    <button onclick="selectFeed(1)">मध्यप्रदेश करेंट अफेयर्स</button>
+    <button onclick="selectFeed(2)">📌 My Feed</button>
+  </div>
+  <div id="toggleTabs" onclick="toggleTabs()">
+    <span id="toggleIcon">«</span>
+  </div>
+</div>
+
+<script>
+let tabWrapper = document.getElementById('tabWrapper');
+let toggleIcon = document.getElementById('toggleIcon');
+let tab = document.getElementById('tab');
+let hideTimeout;
+
+function toggleTabs() {
+  tabWrapper.classList.toggle('tab-hidden');
+  if (!tabWrapper.classList.contains('tab-hidden')) {
+    autoHideTabs();
+  }
+}
+
+function autoHideTabs() {
+  clearTimeout(hideTimeout);
+  hideTimeout = setTimeout(() => {
+    tabWrapper.classList.add('tab-hidden');
+  }, 2600); // Auto-hide after 4 seconds
+}
+
+document.addEventListener('click', function (event) {
+  const isClickInside = tabWrapper.contains(event.target);k=8
+  if (!isClickInside) {
+    tabWrapper.classList.add('tab-hidden');
+  }
+});
+
+window.onload = () => {
+  autoHideTabs();
+};
+</script>
+
+  </div>
+</div>  </div>
+</div>  </div>
+</div>  </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+    <style>
+    
+    A {text-decoration: none;}
+ html {
+overflow: scroll;
+overflow-x: hidden;
+}
+::-webkit-scrollbar {
+    display: none;
+    scrollbar-width: 0px;
+}
+*::-webkit-scrollbar {
+            display: none; /* स्क्रॉल बार को पूरी तरह हटा देना */
+            width: 0px;
+            height: 0px;
+            /* remove scrollbar space /
+}
+/ optional: show position indicator in red */
+::-webkit-scrollbar-thumb 
+}
+
+        body {
+            font-family: kadwa;
+            background:#E3EDF7;
+            user-select:none;
+            -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; box-sizing: border-box; content: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+       .news-container {
+            width: 100%;
+            box-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.80),
+      2px 2px 10px rgba(150, 170, 190, 0.35),
+      inset 0 0 2px rgba(255, 255, 255, 0.3);
+
+            height: 95vh;
+            border-radius:10px;
+            margin:10px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+            perspective: 1000px;
+           
+        }
+        .news-card {
+            width: auto;
+            height: 100%;
+             border-radius: 10px 10px 5px 5px ; 
+            position: absolute;
+            background:white;
+             padding: 12px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            align-items: center;
+            user-select: none;
+      transition: transform 0.8s ease, opacity 0.2s ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+}
+
+/* ✅ Flip-up animation */
+.news-flip-up {
+  animation: flipUp 0.6s ease both;
+}
+.news-flip-down {
+  animation: flipDown 0.6s ease both;
+}
+
+@keyframes flipUp {
+  0% { transform: rotateX(0deg) scale(1); }
+  50% { transform: rotateX(60deg) scale(0.85); opacity: 0.6; }
+  100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+}
+@keyframes flipDown {
+  0% { transform: rotateX(0deg) scale(1); }
+  50% { transform: rotateX(-90deg) scale(0.45); opacity: 0.6; }
+  100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+}
+      
+         img {
+            max-width: 100% !important;
+            top:0px;
+            z-index:-1;
+            position:absolute;
+            left:0;
+            border-radius: 0px;
+        }
+        h2 {
+            font-size: 15px;
+            margin: 0;
+            width:100%;
+            color:#EB5406;
+            background:#fff;
+            padding:12px 10px 10px 10px;
+            border-radius: 10px 10px 0px 0px;
+            margin-top:0px;
+            z-index:3;
+        }
+        p {
+            color: #3B2F2F;
+            font-size:14px;
+            z-index:1;
+            padding:10px 20px;
+            background:white;
+            font-family:kadwa;
+            margin-top:-14px;
+
+      }
+      
+        .publish-time {
+            font-size: 9px;
+            color: gray;
+            margin: 0px 0;
+            position: absolute;
+            bottom:90px;
+            right: 15px;
+            
+        }
+        
+         #loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    visibility: hidden;
+}
+
+.spinner {
+    border: 6px solid red;
+    border-top: 6px solid yellow;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}        
+ 
+.loader {
+    position: fixed;
+     top: 40%;
+     left: 43%;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    font-family: sans-serif;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 6px solid black;
+    border-top-color: orange;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+.loading-text {
+    font-size: 12px;
+    letter-spacing:1.5px;
+    margin-top:20px;
+    margin-left:-45px;
+    color: #333;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.custom-card {
+    width: 100% !important;
+    height: 100%;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    border-radius: 10px;
+    text-align: center;
+    padding:0px;
+    color: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.custom-card img {
+    width: 100%;
+    height: 102%;
+    border-radius: 8px;
+    left:0px;
+    top: 0px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+
+#refreshPopup {
+        position: fixed;
+        margin-bottom: 13px;
+        width:1px;
+        margin-left:-48px;
+        background: transparent;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        z-index: 1000000;
+        opacity: 0;
+        transition: bottom 0.3s ease-out, opacity 0.3s ease-out;
+    }
+    #refreshPopup button {
+        background: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+   
+     .popup2-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .popup2 {
+            background: white;
+            width: auto;
+            padding: 20px;
+            margin:20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .popup2 h2 {
+            margin-top: 0;
+            color:red;
+        }
+        .popup2 li {
+            text-align: justify;
+            font-family:kadwa;
+            margin-left:-30px;
+            font-size:12px;
+        }
+        .popup2-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .popup2-footer input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .popup2-footer label {
+            font-size: 13px;
+            font-weight:700;
+            margin-right: 15px;
+            color:blue;
+            font-family:kadwa;
+        }
+        .close-btn2 {
+            background: blue;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-left: 10px;
+            opacity: 0.5;
+        }
+        .close-btn2.active {
+            opacity: 1;
+            cursor: pointer;
+        }
+        /* 🔴 Checkbox और Consent Text Error (Shake & Red Border) */
+        .checkbox-error {
+            border: 2px solid red !important;
+            animation: shake 0.3s ease-in-out;
+        }
+        .text-error {
+            color: red !important;
+            animation: shake 0.3s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+        
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      font-family:kadwa;
+      height: 65px;
+      background: rgb(0,0,0,0.88);
+      line-height:1.5;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.15);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      z-index: 100000;
+    }
+
+    .bottom-bar::before {
+      content: '';
+      position: absolute;
+      top: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 40px;
+      background: #f4f4f4;
+      border-radius: 0 0 30px 30px ;
+      box-shadow: inset 0 10px 6px rgba(0, 0, 0, 0.1);
+      z-index: -1;
+    }
+
+    .tab {
+      text-align: center;
+      flex: 1;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab i {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+      color: #ccc;
+    }
+
+    .tab span {
+      display: block;
+      font-size: 9px;
+      font-family:kadwa;
+      font-weight:600;
+      color: #ccc;
+      margin-top: 4px;
+    }
+
+    .tab.active i,
+    .tab.active span {
+      color: orange;
+    }
+
+    .tab.middle {
+      transform: translateY(-24px);
+      margin-left:0px;
+      z-index: 2;
+    }
+
+    .tab.middle i {
+      font-size: 15px;
+      font-weight:700;
+      background: deeppink;
+      width:24px;
+      height:30px;
+      border:1px solid rgb(0,0,0,0.4);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 50%;
+     box-shadow: 0 -3px 10px rgba(0,0,0,0.15);
+    }
+
+    .tab.middle.active i {
+      background: #0056b3;
+    }
+    
+
+.skeleton-container {
+  padding: 14px;
+  Margin-top:-20px;
+}
+
+.skeleton-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  width:310px;
+  margin-bottom: 0px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.skeleton-image {
+  height:210px;
+  border-radius: 8px;
+  background: linear-gradient(-90deg, #f0f0f0 0%, #e0e0e0 50%, #f0f0f0 100%);
+  background-size: 400% 400%;
+  animation: shimmer 1.2s infinite;
+  margin-bottom: 12px;
+}
+
+.skeleton-title {
+  height: 28px;
+  width: 70%;
+  border-radius: 4px;
+  background: linear-gradient(-90deg, #f0f0f0 0%, #e0e0e0 50%, #f0f0f0 100%);
+  background-size: 400% 400%;
+  animation: shimmer 1.2s infinite;
+  margin-bottom: 10px;
+}
+
+.skeleton-text {
+  height: 12px;
+  width: 90%;
+  border-radius: 4px;
+  background: linear-gradient(-90deg, #f0f0f0 0%, #e0e0e0 50%, #f0f0f0 100%);
+  background-size: 400% 400%;
+  animation: shimmer 1.2s infinite;
+  margin-bottom: 8px;
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.like-btn {
+  position: absolute;
+  bottom: 90px;
+  left: 20px;
+  color: #e74c3c;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 999999;
+}
+
+.save-text{
+font-size:10px;
+font-family:kadwa;
+}
+
+ .badge {
+      background: red;
+      color: #fff !important;
+      border-radius: 50%;
+      padding: 2.5px 5px;
+      font-size: 8px !important;
+      position: absolute;
+      top: -3px;
+      right: 17px;
+    }
+    </style>
+    <link href='https://fonts.googleapis.com/css?family=Kadwa' rel='stylesheet'>
+</head>
+<body>
+
+<div id="skeletonLoader" class="skeleton-container">
+  <div class="skeleton-card">
+    <div class="skeleton-image"></div>
+    <div class="skeleton-title"></div>
+    <div class="skeleton-text"></div>
+    <div class="skeleton-text"></div>
+    <div class="skeleton-text"></div>
+    <div class="skeleton-text short"></div>
+    <div class="skeleton-text short"></div>
+    <div class="skeleton-text short"></div>
+    <div class="skeleton-text short"></div>
+    <div class="skeleton-text short"></div>
+    <div class="skeleton-text short"></div>
+    <div class="skeleton-text short"></div>
+  </div></div>
+ 
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<!-- Bottom Bar -->
+<div class="bottom-bar">
+  <div class="tab active default-tab" data-url="go:home" data-code="home">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+  </div>
+  <div class="tab" data-url="GO:may" data-code="ca">
+    <i class="fas fa-newspaper"></i>
+    <span>Current Affairs</span>
+  </div>
+  <div class="tab middle" data-url="go:cmagazine" data-code="add">
+  <i class="fas fa-book-open" style="color:#fff;"></i>
+</div>
+  <div class="tab" data-url="go:quiz" data-code="quiz">
+    <i class="fas fa-clipboard-question"></i>
+    <span>GK Quiz</span>
+  </div>
+  <div class="tab" data-url="go:purchase" data-code="store">
+  <i class="fas fa-cart-shopping"></i>
+  <i class="fas fa-check fa-stack-1x" style="color:#000; font-size:10px;"></i>
+    <span>My Purchase</span>
+  </div>
+</div>
+
+
+<div id="loadingScreen"><div style="color:white; position:absolute; letter-spacing:1.5px; font-size:9px; margin-top:115px;">Fetching Latest Feed</div>
+    <div class="spinner"></div>
+</div>
+<meta charset="UTF-8">
+    <script src="script.js"></script>
+ <div class="popup2-container" id="popup2">
+        <div class="popup2">
+            <h2>Instructions</h2>
+           <ol><li> डेली करेंट अफेयर्स की <strong>अगली फीड</strong> को पढ़ने के लिए <strong>"ऊपर सरकाएं"</strong></li>
+            <li> डेली करेंट अफेयर्स की <strong>पिछली फीड</strong> को पढ़ने के लिए <strong>"नीचे सरकाएं"</strong></li>
+            <li> पसंदीदा फीड को Save करने के लिए <i Style="color:red;" class="fas fa-heart-circle-plus"></i> icon पर क्लिक करें</li>
+            <li> TRENDING, देश/विदेश एवं मध्यप्रदेश की टॉप करेंट अफेयर्स पढ़ें एक ही जगह विशेष तथ्यों के साथ</li></ol>
+         <div class="popup2-footer">
+                <input type="checkbox" id="consentCheckbox">
+                <label for="consentCheckbox" id="consentLabel">हम समझ गए</label>
+                <button class="close-btn2" id="closeBtn2">Close</button>
+            </div>
+        </div>
+    </div>
+<div id="loader" class="loader">
+</div>
+  </div>
+</div>
+
+
+<div class="news-container" id="newsContainer"></div>
+
+    <script>
+
+let startY = 0, endY = 0, startX = 0, endX = 0;
+let currentIndex = 0;
+let articles = [];
+let totalSlidesBeforeRefresh = 12;
+
+// ✅ Audio setup
+let audioAllowed = false;
+let audioCtx = null;
+function ensureAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+let flipAudio = new Audio("https://files.cdn-files-a.com/uploads/10456964/normal_691166a400833.mp3");
+flipAudio.volume = 0.6;
+
+// ✅ पहली बार टच पर Audio Unlock करें
+document.addEventListener("touchstart", e => {
+  if (!audioAllowed) {
+    ensureAudioContext();
+    flipAudio.play().then(() => {
+      flipAudio.pause();
+      flipAudio.currentTime = 0;
+      audioAllowed = true;
+      console.log("🔊 Audio playback unlocked");
+    }).catch(() => {});
+  }
+
+  const t = e.touches[0];
+  startY = t.clientY;
+  startX = t.clientX;
+  lastTouchY = startY;
+}, { passive: true });
+
+document.addEventListener("touchmove", e => {
+  const t = e.touches[0];
+  lastTouchY = t.clientY;
+}, { passive: true });
+
+document.addEventListener("touchend", e => {
+  const t = e.changedTouches[0];
+  endY = lastTouchY || t.clientY;
+  endX = t.clientX;
+  handleSwipe();
+}, { passive: true });
+
+// ✅ Mouse/Trackpad scroll
+document.addEventListener("wheel", handleScroll, { passive: true });
+
+// ✅ Swipe handling
+function handleSwipe() {
+  const card = document.querySelectorAll(".news-card")[currentIndex];
+  if (!card) return;
+
+  const deltaY = endY - startY;
+  const deltaX = endX - startX;
+  const absY = Math.abs(deltaY);
+  const absX = Math.abs(deltaX);
+
+  if (Math.max(absY, absX) < 35) return;
+
+  // Horizontal swipe (open article)
+  if (absX > absY) {
+    if (deltaX < -35 && articles[currentIndex]?.link) {
+      window.open(articles[currentIndex].link, "_blank");
+      playFlipSound();
+    }
+    return;
+  }
+
+  // Vertical swipe
+  if (deltaY < -50) {
+    triggerFlipAnimation("up");
+    nextSlide();
+    playFlipSound();
+  } else if (deltaY > 50) {
+    triggerFlipAnimation("down");
+    if (currentIndex === 0 && deltaY > 120) {
+      refreshNewsFeed();
+    } else {
+      prevSlide();
+    }
+    playFlipSound();
+  }
+}
+
+// ✅ Scroll handling (desktop)
+function handleScroll(e) {
+  const card = document.querySelectorAll(".news-card")[currentIndex];
+  if (!card) return;
+
+  const delta = e.deltaY;
+  if (delta > 20) {
+    triggerFlipAnimation("up");
+    nextSlide();
+    playFlipSound();
+  } else if (delta < -20) {
+    triggerFlipAnimation("down");
+    prevSlide();
+    playFlipSound();
+  }
+}
+
+// ✅ Play Flip Sound
+function playFlipSound() {
+  if (!audioAllowed) return;
+  flipAudio.currentTime = 0;
+  flipAudio.play().catch(err => console.warn("Audio blocked:", err));
+}
+
+// ✅ Flip animation trigger
+function triggerFlipAnimation(direction) {
+  const card = document.querySelectorAll(".news-card")[currentIndex];
+  if (!card) return;
+  const animClass = direction === "up" ? "news-flip-up" : "news-flip-down";
+  card.classList.add(animClass);
+  setTimeout(() => card.classList.remove(animClass), 600);
+
+  // Optional: हल्का vibration effect
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+
+// ✅ Slide Navigation
+function nextSlide() {
+  if (currentIndex < articles.length - 1) {
+    currentIndex++;
+    updateSlide();
+  }
+  if (currentIndex >= totalSlidesBeforeRefresh) {
+    showRefreshPopup();
+  }
+}
+
+function prevSlide() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    updateSlide();
+  }
+}
+
+function updateSlide() {
+  const cards = document.querySelectorAll(".news-card");
+  cards.forEach((card, index) => {
+    card.style.transform = `translateY(${(index - currentIndex) * 100}%)`;
+  });
+}
+
+// ✅ Trigger scroll events on mobile too
+window.addEventListener("touchmove", () => {
+  window.dispatchEvent(new Event("scroll"));
+});
+window.addEventListener("touchstart", () => {
+  window.dispatchEvent(new Event("scroll"));
+});
+
+// ✅ Load after DOM ready
+document.addEventListener("DOMContentLoaded", () => {
+  updateTabUI();
+  loadNews();
+});
+
+
+
+function refreshNewsFeed() {
+    hideRefreshPopup();
+
+    // Loader दिखाएं
+    document.getElementById("loadingScreen")?.style.setProperty("visibility", "visible");
+    document.getElementById("loader")?.style.setProperty("display", "block");
+
+    const container = document.getElementById('newsContainer');
+    container.style.transition = 'transform 0.3s ease';
+    container.style.transform = 'translateY(100%)';
+
+    setTimeout(() => {
+        currentIndex = 0;
+        articles = [];
+        loadNews().then(() => {
+            container.style.transform = 'translateY(0%)';
+
+            // Loader छुपाएं
+            document.getElementById("loadingScreen")?.style.setProperty("visibility", "hidden");
+            document.getElementById("loader")?.style.setProperty("display", "none");
+        });
+    }, 500);
+}
+
+// Loader दिखाएं
+document.getElementById("loader").style.display = "block";
+
+loadNews().then(() => {
+    // Loader हटाएं
+    document.getElementById("loader").style.display = "none";
+});
+
+const rssFeeds = [
+  {
+    name: "ट्रेंडिंग",
+    urls: [
+      "https://ramkesheducation.store/rss.xml",
+      "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    ]
+  },
+  {
+    name: "मध्यप्रदेश",
+    urls: ["https://rss.jagran.com/naidunia/madhya-pradesh.xml"]
+  },
+  {
+    name: "Saved Feed",
+    urls: []
+  }
+];
+
+let selectedFeedIndex = parseInt(localStorage.getItem("selectedFeed")) || 0;
+let selectedLanguage = localStorage.getItem("selectedLanguage") || "en"; // 🔸 डिफ़ॉल्ट अंग्रेज़ी
+
+// Tabs पर क्लिक करने पर फीड लोड करें
+function selectFeed(index) {
+  selectedFeedIndex = index;
+  localStorage.setItem("selectedFeed", index);
+  updateTabUI();
+  refreshNewsFeed();
+}
+
+// Tab UI अपडेट करें
+function updateTabUI() {
+  const buttons = document.querySelectorAll("#tabs button");
+  buttons.forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === selectedFeedIndex);
+  });
+}
+
+// 📰 फीड लोडिंग
+async function loadNews() {
+  const container = document.getElementById('newsContainer');
+
+  if (selectedFeedIndex === 2) {
+    articles = JSON.parse(localStorage.getItem("likedFeeds") || "[]");
+    articles.sort((a, b) => new Date(b.likedAt || 0) - new Date(a.likedAt || 0));
+    displayNews();
+    return;
+  }
+
+  const urls = rssFeeds[selectedFeedIndex].urls;
+  document.getElementById("skeletonLoader").style.display = "block";
+  document.getElementById("newsContainer").style.display = "none";
+
+  try {
+    let allItems = [];
+
+    for (const rssUrl of urls) {
+      const proxyUrl = `https://sweet-base-34f7.kgfads100.workers.dev/?url=${encodeURIComponent(rssUrl)}`;
+      const response = await fetch(proxyUrl);
+      const text = await response.text();
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(text, "text/xml");
+
+      let items = Array.from(xml.querySelectorAll("item")).map(item => ({
+        title: item.querySelector("title")?.textContent || "",
+        description: item.querySelector("description")?.textContent || "",
+        link: item.querySelector("link")?.textContent || "",
+        pubDate: item.querySelector("pubDate") ? new Date(item.querySelector("pubDate").textContent) : new Date(0),
+        image: item.querySelector("enclosure")?.getAttribute("url") || ""
+      }));
+
+      // 🌍 चुनी भाषा में ट्रांसलेट करें
+      const translatableSources = [
+        "timesofindia.indiatimes.com",
+        "rss.jagran.com"
+        
+      ];
+
+      if (translatableSources.some(src => rssUrl.includes(src))) {
+        console.log("🌐 Translating feed to:", selectedLanguage);
+        showTranslatingMessage();
+
+        items = await Promise.all(
+          items.map(async item => {
+            item.title = await getCachedTranslation(item.title, selectedLanguage);
+            item.description = await getCachedTranslation(item.description, selectedLanguage);
+            return item;
+          })
+        );
+
+        hideTranslatingMessage();
+      }
+
+      allItems = allItems.concat(items);
+    }
+
+    allItems.sort((a, b) => b.pubDate - a.pubDate);
+    articles = allItems;
+
+    insertCustomCards();
+    displayNews();
+  } catch (error) {
+    console.error("Error loading RSS Feeds", error);
+  } finally {
+    document.getElementById("skeletonLoader").style.display = "none";
+    document.getElementById("newsContainer").style.display = "block";
+  }
+}
+
+// 🔁 Cached Translation System
+async function getCachedTranslation(text, lang) {
+  if (!text || text.trim() === "") return "";
+
+  const cacheKey = `trans_${lang}_` + btoa(unescape(encodeURIComponent(text))).slice(0, 100);
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) return cached;
+
+  const translated = await googleTranslate(text, lang);
+  if (translated) {
+    localStorage.setItem(cacheKey, translated);
+    return translated;
+  }
+  return text;
+}
+
+// 🌐 Google Translate Wrapper
+async function googleTranslate(text, lang) {
+  try {
+    const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang}&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(apiUrl);
+    const data = await res.json();
+    let translated = data[0].map(x => x[0]).join(" ");
+
+    translated = translated
+      .replace(/'/g, "'")
+      .replace(/"/g, '"')
+      .replace(/undefined/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (translated.split(" ").length < 3) {
+      translated = await backupTranslate(text, lang);
+    }
+
+    return translated;
+  } catch (err) {
+    console.error("Translate Error:", err);
+    return text;
+  }
+}
+
+// 🧭 Backup Translator
+async function backupTranslate(text, lang) {
+  try {
+    const res = await fetch("https://translate.terraprint.co/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        q: text,
+        source: "auto",
+        target: lang,
+        format: "text"
+      })
+    });
+    const data = await res.json();
+    return data.translatedText || text;
+  } catch (e) {
+    console.error("Backup translation failed:", e);
+    return text;
+  }
+}
+
+// 🌐 Translate Icon जोड़ें
+function addTranslateIcon() {
+  const icon = document.createElement("div");
+
+  // 🌍 SVG Translate Icon (Google-style)
+  icon.innerHTML = `
+   <svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 55 54"
+     width="70" height="64" role="img" aria-label="Translate">
+  <style>
+    .btn { cursor: pointer; transition: transform 0.18s ease, filter 0.18s ease; }
+    
+    .circle { transition: fill 0.18s ease; }
+    .sub { font-family:kadwa; font-weight:700; }
+  </style>
+
+  <!-- Background rounded rect -->
+  <g class="btn" transform="translate(6,4)">
+    <rect x="0" y="0" width="208" height="56" rx="12" fill="none"></rect>
+    <!-- left circle with A/अ -->
+    <g transform="translate(8,8)">
+      <circle class="circle" cx="20" cy="20" r="20" fill="deeppink"></circle>
+      <!-- English A -->
+      <text x="5" y="25" font-size="13" font-family="Arial, sans-serif" fill="#fff" font-weight="700">A/</text>
+      <!-- Devanagari अ -->
+      <text x="21" y="25" font-size="13" class="sub" fill="#fff">अ</text>
+    </g>
+   
+</svg>
+
+  `;
+
+  icon.style.position = "fixed";
+  icon.style.bottom = "30px";
+  icon.style.right = "42.4%";
+  icon.style.display = "flex";
+  icon.style.alignItems = "center";
+  icon.style.justifyContent = "center";
+  icon.style.cursor = "pointer";
+  icon.style.borderRadius = "50%";
+  icon.style.zIndex = "999999";
+  icon.title = "Change Language";
+  icon.onclick = showLanguagePopup;
+
+  document.body.appendChild(icon);
+}
+
+
+// 🌐 Popup दिखाएँ
+function showLanguagePopup() {
+  // पहले से खुला popup हो तो remove करें
+  const existing = document.getElementById("langOverlay");
+  if (existing) existing.remove();
+
+  // Overlay बनाएं
+  const overlay = document.createElement("div");
+  overlay.id = "langOverlay";
+  overlay.style = `
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.76);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.4s ease;
+  `;
+
+  // Popup content जोड़ें
+  const popup = document.createElement("div");
+  popup.innerHTML = `
+    <div id="langPopup" style="
+      position: relative;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      text-align: center;
+      animation: jelloIn 0.8s ease;
+      width: 260px;">
+      
+      <!-- Close Icon -->
+      <span id="closeLangPopup" style="
+        position: absolute;
+        top: -4px; right: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #666;
+        cursor: pointer;">×</span>
+      
+      <h3 style="margin-bottom:15px; background:red; padding:4px 10px; border-radius:5px; color:#fff; font-size:15px;">Select Language</h3>
+      <button id="langHi" style="background:#007bff;color:#fff;border:none;padding:8px 16px;margin:5px;border-radius:6px; font-family:kadwa;cursor:pointer;">हिंदी</button>
+      <button id="langEn" style="background:#28a745;color:#fff;border:none;padding:8px 16px;margin:5px;border-radius:6px;cursor:pointer;">English</button>
+      <p style="margin-top:10px;font-size:13px;color:#666;">
+        Current Language: ${selectedLanguage === "hi" ? "Hindi" : "English"}
+      </p>
+    </div>
+  `;
+
+  overlay.appendChild(popup);
+  document.body.appendChild(overlay);
+
+  // Close icon और overlay click पर popup बंद करें
+  const closePopup = () => {
+    const popupEl = document.getElementById("langPopup");
+    popupEl.style.animation = "jelloOut 0.6s ease";
+    overlay.style.animation = "fadeOut 0.4s ease";
+
+    setTimeout(() => overlay.remove(), 400);
+  };
+
+  document.getElementById("closeLangPopup").onclick = closePopup;
+  overlay.onclick = (e) => { if (e.target === overlay) closePopup(); };
+
+  // बटन इवेंट्स
+  document.getElementById("langHi").onclick = () => changeLanguage("hi", overlay);
+  document.getElementById("langEn").onclick = () => changeLanguage("en", overlay);
+
+  // ✨ CSS Animations inject करें (अगर पहले से नहीं हैं)
+  if (!document.getElementById("jelloAnimationStyle")) {
+    const style = document.createElement("style");
+    style.id = "jelloAnimationStyle";
+    style.textContent = `
+      @keyframes jelloIn {
+        0% { transform: scale(0.8) rotate(0deg); opacity: 0; }
+        25% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+        50% { transform: scale(0.95) rotate(-2deg); }
+        75% { transform: scale(1.05) rotate(1deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+
+      @keyframes jelloOut {
+        0% { transform: scale(1) rotate(0deg); opacity: 1; }
+        25% { transform: scale(1.05) rotate(-2deg); }
+        50% { transform: scale(0.9) rotate(2deg); }
+        100% { transform: scale(0.7) rotate(0deg); opacity: 0; }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+}
+
+
+// 🈳 भाषा बदलें
+function changeLanguage(lang, popup) {
+  localStorage.setItem("selectedLanguage", lang);
+  selectedLanguage = lang;
+  popup.remove();
+  showTranslatingMessage();
+  setTimeout(() => {
+    loadNews();
+  }, 500);
+}
+
+// 🕐 Translating Message
+function showTranslatingMessage() {
+  let msg = document.createElement("div");
+  msg.style.position = "fixed";
+  msg.style.bottom = "20px";
+  msg.style.right = "20px";
+  msg.style.background = "#000";
+  msg.style.color = "#fff";
+  msg.style.padding = "10px 15px";
+  msg.style.borderRadius = "8px";
+  msg.style.boxShadow = "0 4px 8px rgba(0,0,0,0.3)";
+  msg.style.zIndex = "9999";
+  document.body.appendChild(msg);
+}
+
+function hideTranslatingMessage() {
+  const msg = document.getElementById("translatingMsg");
+  if (msg) msg.remove();
+}
+
+// --------------------------
+// 🌟 Initialization
+// --------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  addTranslateIcon();
+  loadNews(); // चुनी गई भाषा में लोड करें
+});
+
+
+
+function insertCustomCards() {
+    const customCards = [
+        
+        
+        
+        {
+            image: 'https://m2.getsitecontrol.com/images/273034/d14691ad787f18ca188ad40f0f327711_328022818.jpg',
+            link: 'go:may',
+            pubDate: new Date()
+        },
+        
+        {
+            image: 'https://m2.getsitecontrol.com/images/273034/465ca799c11b2bdb34e179e47a5d90a9_328022772.jpg',
+            link: 'go:may',
+            pubDate: new Date()
+        },
+        
+        {
+            image: 'https://m2.getsitecontrol.com/images/273034/5d69ef2b3007efe226f17ae3a2d1faa2_328022729.jpg',
+            link: 'go:may',
+            pubDate: new Date()
+        },
+        
+        {
+            image: 'https://m2.getsitecontrol.com/images/273034/f295daf4ab7c67c19c35deda3bd0385b_328022680.jpg',
+            link: 'go:may',
+            pubDate: new Date()
+        },
+        
+        {
+            image: 'https://m2.getsitecontrol.com/images/273034/2b50ba425da2143bf1eb20e62c143daa_328022635.jpg',
+            link: 'go:may',
+            pubDate: new Date()
+        },
+        
+        {
+            image: 'https://m2.getsitecontrol.com/images/273034/c99e8dc56547c3610477f215ceeaabdc_328022566.jpg',
+            link: 'go:may',
+            pubDate: new Date()
+        }
+        
+    ];
+
+    if (articles.length > 40) {
+        let insertedIndexes = new Set(); // पहले से इस्तेमाल किए गए इंडेक्स को स्टोर करने के लिए
+
+        customCards.forEach(card => {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * 35) + 1; // 1 से 10 के बीच रैंडम नंबर
+            } while (insertedIndexes.has(randomIndex)); // पहले से इस्तेमाल किया गया इंडेक्स ना हो
+
+            insertedIndexes.add(randomIndex);
+            articles.splice(randomIndex, 0, card); // रैंडम स्थान पर कार्ड ऐड करें
+        });
+    }
+}
+
+
+function displayNews() {
+    const container = document.getElementById('newsContainer');
+    container.innerHTML = '';
+
+    articles.forEach((article, index) => {
+        let newsCard = document.createElement('div');
+        newsCard.className = 'news-card';
+        
+        newsCard.style.transform = `translateY(${index * 100}%)`;
+
+        let titleHTML = article.title ? `<h2>${article.title}</h2>` : '';
+        let descriptionHTML = article.description ? `<p>${article.description}</p>` : '';
+
+        const customImages = [
+  
+    "https://m2.getsitecontrol.com/images/273034/d14691ad787f18ca188ad40f0f327711_328022818.jpg",
+    "https://m2.getsitecontrol.com/images/273034/465ca799c11b2bdb34e179e47a5d90a9_328022772.jpg",
+    "https://m2.getsitecontrol.com/images/273034/5d69ef2b3007efe226f17ae3a2d1faa2_328022729.jpg",
+    "https://m2.getsitecontrol.com/images/273034/f295daf4ab7c67c19c35deda3bd0385b_328022680.jpg",
+    "https://m2.getsitecontrol.com/images/273034/2b50ba425da2143bf1eb20e62c143daa_328022635.jpg",
+    "https://m2.getsitecontrol.com/images/273034/c99e8dc56547c3610477f215ceeaabdc_328022566.jpg"
+];
+
+if (customImages.includes(article.image)) {
+    newsCard.classList.add("custom-card");
+}
+
+        
+        let imageHTML = `<img src="${article.image}" onclick="window.open('${article.link}', '_blank')" style="cursor:pointer;">`;
+
+        newsCard.innerHTML = `
+  ${titleHTML}
+  ${descriptionHTML}
+  ${imageHTML}
+  <div class="publish-time">${getTimeAgo(article.pubDate)}</div>
+  <div class="like-btn" onclick="toggleLike(${index})">
+ <i class="fas ${isLiked(article.link) ? 'fa-heart' : 'fa-heart-circle-plus'}"></i> <span class="save-text"> ${isLiked(article.link) ? 'Saved' : 'Save'}</span>
+  </div>
+`;
+
+        newsCard.setAttribute("data-url", article.link);
+        container.appendChild(newsCard);
+    });
+
+    currentIndex = 0;
+}
+
+const quizPopupKey = 'quizPopupClosedUntil';
+const popupDurationDays = 1;
+
+// Check if popup should be shown
+function shouldShowQuizPopup() {
+  const closedUntil = localStorage.getItem(quizPopupKey);
+  if (!closedUntil) return true;
+
+  const now = new Date();
+  return now.getTime() > parseInt(closedUntil);
+}
+
+function showQuizPopup() {
+  const overlay = document.getElementById('quizOverlay');
+  overlay.style.display = 'flex';
+
+  // Close when clicking outside — सिर्फ session के लिए बंद
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) {
+      closeQuizPopup(false); // ✅ केवल session के लिए बंद
+    }
+  });
+
+  // Start Quiz button logic — 1 दिन के लिए बंद
+  const startBtn = document.getElementById('startQuizBtn');
+  startBtn.onclick = function () {
+    closeQuizPopup(true); // ✅ 1 दिन के लिए बंद
+    setTimeout(() => {
+      window.location.href = '/quiz-page-url'; // 👉 अपना quiz URL डालें
+    }, 300);
+  };
+
+  // Close button (if any) — सिर्फ session के लिए बंद
+  const closeBtn = document.getElementById('closeQuizBtn');
+  if (closeBtn) {
+    closeBtn.onclick = function () {
+      closeQuizPopup(false); // ✅ केवल session के लिए बंद
+    };
+  }
+}
+
+
+// Close popup and optionally store 1-day close
+function closeQuizPopup(persist = false) {
+  const overlay = document.getElementById('quizOverlay');
+  overlay.style.display = 'none';
+  if (persist) {
+    const now = new Date();
+    now.setDate(now.getDate() + popupDurationDays);
+    localStorage.setItem(quizPopupKey, now.getTime().toString());
+  }
+}
+
+// -------- Random index between 1 and 15 ----------
+const randomIndex = Math.floor(Math.random() * 25) + 5;
+
+// ---------- On slide change ----------
+function checkForQuizPopup() {
+  if (currentIndex === randomIndex && shouldShowQuizPopup()) {
+    showQuizPopup();
+  }
+}
+
+function nextSlide() {
+  if (currentIndex < articles.length - 1) {
+    currentIndex++;
+    updateSlide();
+    checkForQuizPopup();
+  }
+  if (currentIndex >= totalSlidesBeforeRefresh) {
+    showRefreshPopup();
+  }
+}
+
+function prevSlide() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    updateSlide();
+    checkForQuizPopup();
+  }
+}
+
+
+function isLiked(link) {
+    const liked = JSON.parse(localStorage.getItem("likedFeeds") || "[]");
+    return liked.some(item => item.link === link);
+}
+
+function toggleLike(index) {
+    const article = articles[index];
+    let liked = JSON.parse(localStorage.getItem("likedFeeds") || "[]");
+
+    const exists = liked.find(item => item.link === article.link);
+
+    if (exists) {
+        liked = liked.filter(item => item.link !== article.link);
+    } else {
+        const newArticle = { ...article, likedAt: new Date().toISOString() };
+        liked.unshift(newArticle); // हाल ही में पसंद की गई फीड सबसे ऊपर
+    }
+
+    localStorage.setItem("likedFeeds", JSON.stringify(liked));
+
+    // ✅ आइकन और टेक्स्ट अपडेट करें
+    const newsCard = document.querySelectorAll('.news-card')[index];
+    if (newsCard) {
+        const iconEl = newsCard.querySelector('.like-btn i');
+        const textEl = newsCard.querySelector('.like-btn .save-text');
+
+        if (iconEl && textEl) {
+            if (exists) {
+                iconEl.classList.remove('fa-heart');
+                iconEl.classList.add('fa-heart-circle-plus');
+                textEl.textContent = 'Save';
+            } else {
+                iconEl.classList.remove('fa-heart-circle-plus');
+                iconEl.classList.add('fa-heart');
+                textEl.textContent = 'Saved';
+            }
+        }
+    }
+}
+
+
+function getTimeAgo(dateString) {
+    const now = new Date();
+    const publishedDate = new Date(dateString);
+    const secondsAgo = Math.floor((now - publishedDate) / 1000);
+
+    const intervals = {
+        year: 31536000,
+        month: 2592000,
+        week: 604800,
+        day: 86400,
+        hour: 3600,
+        minute: 60,
+        second: 1
+    };
+
+    for (let key in intervals) {
+        const interval = Math.floor(secondsAgo / intervals[key]);
+        if (interval >= 1) {
+            return `${interval} ${key}${interval > 1 ? 's' : ''} ago`;
+        }
+    }
+
+    return "just now";
+}
+
+
+// **Swipe Left करने पर लिंक ओपन**
+function handleSwipe() {
+    if (endX < startX - 50) {
+        window.open(articles[currentIndex].link, '_blank');
+    } else if (endY < startY - 50) {
+        nextSlide();
+    } else if (endY > startY + 50) {
+        prevSlide();
+    }
+}
+
+//  **Refresh Popup Function**
+<!-- Refresh Popup Function -->
+function showRefreshPopup() {
+    let popup = document.getElementById("refreshPopup");
+    if (!popup) {
+        popup = document.createElement('div');
+        popup.id = "refreshPopup";
+        popup.innerHTML = `
+            <div class="popup-box">
+  <button onclick="refreshNewsFeed()" style="font-size: 15px; padding: 16px 17px;">
+    <i class="fas fa-arrows-rotate"></i>
+  </button>
+</div>
+        `;
+        document.body.appendChild(popup);
+
+        // Slide-up animation trigger
+        setTimeout(() => {
+            popup.style.bottom = "20px";
+            popup.style.opacity = "1";
+        }, 20);
+    }
+}
+
+// Hide Refresh Popup
+function hideRefreshPopup() {
+    let popup = document.getElementById("refreshPopup");
+    if (popup) {
+        popup.style.opacity = "0";
+        popup.style.bottom = "-50px"; // Slide down before removal
+        setTimeout(() => popup.remove(), 300);
+    }
+}
+
+
+loadNews();
+
+    </script>
+   
+</body>
+</html>
+
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const popup = document.getElementById("popup2");
+            const checkbox = document.getElementById("consentCheckbox");
+            const consentLabel = document.getElementById("consentLabel");
+            const closeBtn = document.getElementById("closeBtn2");
+
+            // पहले चेक करें कि popup पहले ही बंद किया गया है या नहीं
+            if (localStorage.getItem("popup2Closed")) {
+                popup.style.display = "none";
+            }
+
+            // चेकबॉक्स चेक करने पर बटन को एक्टिव करें
+            checkbox.addEventListener("change", function () {
+                if (this.checked) {
+                    closeBtn.classList.add("active");
+                } else {
+                    closeBtn.classList.remove("active");
+                }
+            });
+
+            // Close बटन पर क्लिक इवेंट
+            closeBtn.addEventListener("click", function () {
+                if (checkbox.checked) {
+                    popup.style.display = "none";
+                    localStorage.setItem("popup2Closed", "true"); // लोकल स्टोरेज में सेट करें
+                } else {
+                    checkbox.classList.add("checkbox-error"); // रेड बॉर्डर और शेक करें
+                    consentLabel.classList.add("text-error"); // कंसेंट टेक्स्ट भी रेड करें
+                    setTimeout(() => {
+                        checkbox.classList.remove("checkbox-error"); // 1 सेकंड बाद हटाएँ
+                        consentLabel.classList.remove("text-error"); // 1 सेकंड बाद हटाएँ
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+    <script>
+  const tabs = document.querySelectorAll('.tab');
+  const persistentTabCode = 'ca'; // हमेशा active रहने वाला tab
+
+  // शुरू में 'ca' tab को active रखें
+  window.addEventListener('DOMContentLoaded', () => {
+    tabs.forEach(tab => {
+      const code = tab.getAttribute('data-code');
+      if (code === persistentTabCode) {
+        tab.classList.add('active');
+      } else {
+        tab.classList.remove('active');
+      }
+    });
+  });
+
+  // क्लिक पर 3 सेकंड के लिए animation और redirection
+  tabs.forEach(tab => {
+    const code = tab.getAttribute('data-code');
+    
+    if (code !== persistentTabCode) {
+      tab.addEventListener('click', () => {
+        tab.classList.add('active');
+
+        // 3 सेकंड बाद remove
+        setTimeout(() => {
+          tab.classList.remove('active');
+        }, 3000);
+
+        const url = tab.getAttribute('data-url');
+        setTimeout(() => {
+          window.location.href = url;
+        }, 100);
+      });
+    }
+  });
+</script>
